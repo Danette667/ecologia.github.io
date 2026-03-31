@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+                <style></style>
+            </head>
+            <body>
+                
+
+
+<meta charset="UTF-8">
+<title>🌍 Écologia</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#e8f5e9;
+color:#2e7d32;
+overflow-x:hidden;
+transition:0.3s;
+}
+
+body.dark{
+background:#0f1720;
+color:#d0e6d2;
+}
+
+header{
+background:linear-gradient(90deg,#1b5e20,#43a047);
+color:white;
+text-align:center;
+padding:40px;
+position:relative;
+}
+
+body.dark header{
+background:linear-gradient(90deg,#0b1f14,#123a22);
+}
+
+.home-btn{
+position:absolute;
+left:20px;
+top:20px;
+padding:14px 22px;
+background:#fff;
+color:#1b5e20;
+border-radius:30px;
+border:3px solid #1b5e20;
+cursor:pointer;
+font-weight:bold;
+font-size:16px;
+}
+
+.theme-btn{
+position:absolute;
+right:20px;
+top:20px;
+padding:12px 16px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+font-size:18px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+margin:25px;
+}
+
+button{
+padding:14px 38px;
+border:none;
+border-radius:15px;
+background:#43a047;
+color:white;
+cursor:pointer;
+font-size:15px;
+transition:0.3s;
+}
+
+button:hover{
+background:#2e7d32;
+transform:scale(1.05);
+}
+
+.section{
+display:none;
+padding:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.active{display:block;}
+
+.content-box{
+background:white;
+padding:35px;
+border-radius:15px;
+min-height:420px;
+position:relative;
+overflow:hidden;
+}
+
+body.dark .content-box{
+background:#16212a;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:100%;
+transition:0.6s;
+display:flex;
+gap:30px;
+align-items:center;
+padding:35px;
+box-sizing:border-box;
+}
+
+.slide.active{
+left:0;
+}
+
+.text{
+flex:2;
+font-size:16px;
+line-height:1.8;
+}
+
+.image{
+flex:1;
+}
+
+.image img{
+width:100%;
+border-radius:12px;
+}
+
+.source{
+margin-top:10px;
+font-size:13px;
+}
+
+.source a{
+color:#1b5e20;
+}
+
+.nav-arrows{
+position:absolute;
+bottom:15px;
+right:15px;
+display:flex;
+gap:10px;
+z-index:10;
+}
+
+.indicator{
+position:absolute;
+bottom:15px;
+left:15px;
+font-weight:bold;
+}
+
+#secretBox{
+margin-top:20px;
+background:#fff;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+display:none;
+}
+
+#secretImg{
+max-width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+.bubble{
+font-weight:bold;
+background:#e0e0e0;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+}
+</style>
+
+
+
+
+<header>
+<button class="home-btn" onclick="homeClick()">🏠 Accueil</button>
+<button class="theme-btn" onclick="toggleTheme()">🌙</button>
+<h1>🌍 Écologia</h1>
+<p>La planète est notre avenir, protégeons la !</p>
+</header>
+
+<nav>
+<button onclick="initSection('climat')">🌡️ Climat</button>
+<button onclick="initSection('actions')">♻️ Actions</button>
+<button onclick="initSection('personnalites')">👤 Personnalités</button>
+</nav>
+
+<div id="accueil" class="section active">
+<h2>Accueil</h2>
+<p>Bienvenus sur notre site ! Découvrer de nombreux aspect sur l'écologie tels que les actions que nous pouvons prendre au quotidien pour préserver la pplanète ou encore les conséquences du réchauffement climatique. Il a été fais par Stanislas, Alexis, Rayan et Daniel. En espérant qu'il vous plaise !🌍</p>
+
+<div id="secretBox">
+<div class="bubble">💬 GOD dammit KRIS, where the F*CK are we ?</div>
+<img id="secretImg" src="https://preview.redd.it/what-is-your-favorite-variant-of-the-god-dammit-kris-where-v0-a19b2nwxcfyc1.png?auto=webp&amp;s=fe2859d08bd98df723f619c605e75046f334448a">
+</div>
+</div>
+
+<div id="climat" class="section">
+<h2>🌡️ Réchauffement climatique</h2>
+<div class="content-box" id="climat-content"></div>
+</div>
+
+<div id="actions" class="section">
+<h2>♻️ Actions</h2>
+<div class="content-box" id="actions-content"></div>
+</div>
+
+<div id="personnalites" class="section">
+<h2>👤 Personnalités</h2>
+<div class="content-box" id="personnalites-content"></div>
+</div>
+
+<script>
+let clickCount = 0;
+
+function homeClick(){
+clickCount++;
+if(clickCount >= 5){
+document.getElementById('secretBox').style.display = 'block';
+clickCount = 0;
+return;
+}
+showHome();
+}
+
+function showHome(){
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.getElementById('accueil').classList.add('active');
+}
+
+function toggleTheme(){
+document.body.classList.toggle('dark');
+}
+
+const data = {
+climat:[
+{
+titre:"🌡️ Définition du réchauffement climatique",
+texte:"Le réchauffement climatique correspond à une augmentation globale des températures. Il est principalement causé par les activités humaines. Les gaz à effet de serre piègent la chaleur. Cela perturbe les équilibres naturels. Les impacts sont mondiaux et durables.",
+img:"https://www.wathi.org/wp-content/uploads/2022/04/Comprendre-rechauffement-climatique-10-minutes-600x591.png",
+source:"https://www.ipcc.ch"
+},
+{
+titre:"🔥 Hausse des températures",
+texte:"Les températures mondiales augmentent depuis l’ère industrielle. Les canicules deviennent plus fréquentes. Les records de chaleur se multiplient. Les écosystèmes sont fortement perturbés. L’adaptation devient essentielle.",
+img:"https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/e0a0/live/9039f800-d1a2-11ef-94cb-5f844ceb9e30.png.webp",
+source:"https://www.bbc.com"
+},
+{
+titre:"🌊 Montée des eaux",
+texte:"La montée des océans est liée à la fonte des glaces. Elle menace les zones côtières. Certaines villes sont à risque. Les déplacements de population augmentent. C’est une conséquence grave du climat.",
+img:"https://www.linfodurable.fr/sites/linfodurable/files/styles/share/public/2019-07/shutterstock_324590720.jpg?itok=YW_-bRLG",
+source:"https://www.nasa.gov"
+},
+{
+titre:"🧊 Fonte des glaces",
+texte:"La fonte des glaces s’accélère fortement en Arctique et en Antarctique. Les glaciers disparaissent progressivement. Cela modifie les océans et les courants marins. De nombreuses espèces perdent leur habitat naturel. C’est un indicateur majeur du réchauffement climatique.",
+img:"https://i.redd.it/yb1pqgug2a4f1.jpeg",
+source:"https://www.nationalgeographic.com"
+}
+],
+
+actions:[
+{
+titre:"🚗 Covoiturage",
+texte:"Le covoiturage réduit les émissions de CO₂. Il diminue le trafic routier. Il permet des économies d’énergie. Il favorise la mobilité durable. C’est une solution simple.",
+img:"https://www.avatacar.com/blog/app/uploads/2022/07/RaisonsCovoiturage-1.jpg",
+source:"https://ademe.fr"
+},
+{
+titre:"♻️ Recycler",
+texte:"Recycler transforme les déchets en ressources. Cela limite la pollution. Cela réduit l’extraction de matières premières. C’est essentiel pour l’économie circulaire. C’est une pratique durable.",
+img:"https://upload.wikimedia.org/wikipedia/commons/a/a3/Recycling_symbol2.svg",
+source:"https://www.ecologie.gouv.fr"
+},
+{
+titre:"⚡ Réduire la consommation",
+texte:"Réduire la consommation d’énergie est crucial. Cela limite les émissions de CO₂. Cela protège les ressources naturelles. Cela encourage la sobriété énergétique. C’est un enjeu mondial.",
+img:"https://cdn.revolution-energetique.com/cdn-cgi/image/width=3840/https://cdn.revolution-energetique.com/uploads/2024/06/centrale-charbon-westphalie-getty.jpg",
+source:"https://www.iea.org"
+},
+{
+titre:"🚲 Mobilité douce",
+texte:"La mobilité douce inclut marche et vélo. Elle réduit la pollution. Elle améliore la santé. Elle diminue le bruit urbain. Elle est encouragée.",
+img:"https://eurovelo6.e-monsite.com/medias/images/yotsuba.jpg",
+source:"https://www.ademe.fr"
+},
+{
+titre:"🥗 Alimentation responsable",
+texte:"Manger local réduit les émissions de transport. Cela soutient l’agriculture durable. Cela limite le gaspillage. Cela protège les sols. C’est une démarche écologique.",
+img:"https://www.lecoledescereales.fr/sites/default/files/styles/wysiwyg_100/public/2022-07/agriculteur_dans_un_champ.jpg",
+source:"https://www.fao.org"
+}
+],
+
+personnalites:[
+{
+titre:"🌱 Greta Thunberg",
+texte:"Militante pour le climat mondial. Elle sensibilise les jeunes. Elle participe à des conférences internationales. Elle dénonce l’inaction climatique. Elle est une figure majeure.",
+img:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Greta_Thunberg_02_cropped.jpg/250px-Greta_Thunberg_02_cropped.jpg",
+source:"https://fr.wikipedia.org/wiki/Greta_Thunberg"
+},
+{
+titre:"🎬 Leonardo DiCaprio",
+texte:"Acteur engagé pour l’environnement. Il finance des projets écologiques. Il utilise sa notoriété pour sensibiliser. Il soutient la protection de la planète. Il est très actif.",
+img:"https://www.premiere.fr/sites/default/files/styles/scale_crop_1280x720/public/2018-04/leonardo-dicaprio-the-great-gatsby-movie-wallpapers.jpg",
+source:"https://www.leonardodicaprio.org"
+},
+{
+titre:"👔 Al Gore",
+texte:"Ancien vice-président des États-Unis. Il milite pour le climat. Il a produit des documentaires. Il alerte sur le réchauffement. Il est très engagé.",
+img:"https://d3l2qclttykpk8.cloudfront.net/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBbVlDIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--1fe895c0c6d251b013535c654543f6cde41a7410/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCem9MWm05eWJXRjBTU0lJY0c1bkJqb0dSVlE2RW5KbGMybDZaVjkwYjE5bWFYUmJCMmtDaWdKcEF2UUIiLCJleHAiOm51bGwsInB1ciI6InZhcmlhdGlvbiJ9fQ==--2488d5abed089f95a7335fcb6c9436594404ce27/AG%20Headshot%20small.png",
+source:"https://fr.wikipedia.org/wiki/Al_Gore"
+},
+{
+titre:"🏫 Mme Bayens",
+texte:"La meilleure des profs !",
+img:"https://static.actu.fr/uploads/2019/11/lyc%C3%A9e-georges-cl%C3%A9menceau-villemomble-Recherche-Google-Google-Chrome.jpg",
+source:"https://www.education.gouv.fr"
+}
+]
+};
+
+let currentIndex = {climat:0,actions:0,personnalites:0};
+
+function renderSlides(section){
+const box = document.getElementById(section+'-content');
+box.innerHTML = '';
+
+const nav = document.createElement('div');
+nav.className = 'nav-arrows';
+nav.innerHTML = `<button onclick="prev('${section}')">⬅️</button><button onclick="next('${section}')">➡️</button>`;
+
+const ind = document.createElement('div');
+ind.className = 'indicator';
+ind.id = section+'-ind';
+
+box.appendChild(ind);
+box.appendChild(nav);
+
+for(let i=0;i<data[section].length;i++){
+const item = data[section][i];
+const div = document.createElement('div');
+div.className = 'slide' + (i===0 ? ' active' : '');
+div.innerHTML =
+`<div class='text'><h3>${item.titre}</h3><p>${item.texte}</p><div class='source'><a target='_blank' href='${item.source}'>Source</a></div></div>
+<div class='image'><img src='${item.img}'></div>`;
+box.appendChild(div);
+}
+}
+
+function initSection(section){
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.getElementById(section).classList.add('active');
+
+currentIndex[section] = 0;
+clickCount = 0;
+
+renderSlides(section);
+update(section);
+}
+
+function update(section){
+const el = document.getElementById(section+'-ind');
+if(el) el.innerText = (currentIndex[section]+1)+' / '+data[section].length;
+}
+
+function next(section){
+const slides = document.querySelectorAll('#'+section+'-content .slide');
+slides[currentIndex[section]].classList.remove('active');
+currentIndex[section] = (currentIndex[section]+1)%slides.length;
+slides[currentIndex[section]].classList.add('active');
+update(section);
+}
+
+function prev(section){
+const slides = document.querySelectorAll('#'+section+'-content .slide');
+slides[currentIndex[section]].classList.remove('active');
+currentIndex[section] = (currentIndex[section]-1+slides.length)%slides.length;
+slides[currentIndex[section]].classList.add('active');
+update(section);
+}
+</script>
+
+
+
+                <script>// Write JavaScript here</script>
+            
+        
+    </body>
